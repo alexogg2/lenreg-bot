@@ -1,0 +1,8 @@
+{
+  "district_id": 4,
+  "clinic_id": 309,
+  "start_time": "12:00:00",
+  "poll_interval": 0.25,
+  "tune": 0.05,
+  "dry_run": true
+}
