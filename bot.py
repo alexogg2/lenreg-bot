@@ -31,17 +31,22 @@ def load_json(path, default):
 
 
 config = load_json(os.path.join(BASE_DIR, "config.json"), {})
-patients = load_json(os.path.join(BASE_DIR, "patients.json"), [])
+# ПИФ пациентов можно передать как JSON в переменной PATIENTS_JSON (не попадает в Git)
+_patients_env = os.environ.get("PATIENTS_JSON")
+patients = json.loads(_patients_env) if _patients_env else load_json(os.path.join(BASE_DIR, "patients.json"), [])
 
-# Секреты — только из окружения (безопасно для приватного Git-репозитория)
-TOKEN = os.environ.get("BOT_TOKEN") or config.get("bot_token", "")
-ADMIN_ID = int(os.environ.get("ADMIN_CHAT_ID") or config.get("admin_chat_id", 0))
-DISTRICT_ID = int(config.get("district_id", 4))
-CLINIC_ID = int(config.get("clinic_id", 309))
-START_TIME = config.get("start_time", "12:00:00")
-POLL_INTERVAL = float(config.get("poll_interval", 0.25))
-TUNE = float(config.get("tune", 0.05))
-DRY_RUN = str(config.get("dry_run", True)).lower() in ("1", "true", "yes")
+# Секреты и настройки — из окружения (безопасно для Git-репозитория)
+def _env(key, default=None):
+    return os.environ.get(key, default)
+
+TOKEN = _env("BOT_TOKEN") or config.get("bot_token", "")
+ADMIN_ID = int(_env("ADMIN_CHAT_ID") or config.get("admin_chat_id", 0))
+DISTRICT_ID = int(_env("DISTRICT_ID", config.get("district_id", 4)))
+CLINIC_ID = int(_env("CLINIC_ID", config.get("clinic_id", 309)))
+START_TIME = _env("START_TIME", config.get("start_time", "12:00:00"))
+POLL_INTERVAL = float(_env("POLL_INTERVAL", config.get("poll_interval", 0.25)))
+TUNE = float(_env("TUNE", config.get("tune", 0.05)))
+DRY_RUN = str(_env("DRY_RUN", config.get("dry_run", True))).lower() in ("1", "true", "yes")
 
 bot = Bot(TOKEN)
 dp = Dispatcher()
