@@ -1,0 +1,13 @@
+[
+  {
+    "last_name": "Иванов",
+    "first_name": "Иван",
+    "middle_name": "Иванович",
+    "birthday": "2015-01-01T00:00:00.000Z",
+    "specialities": ["53109"],
+    "doctors": ["50597000"],
+    "window": {"from": "09:00", "to": "12:00"},
+    "appointment_type": "",
+    "referral_id": ""
+  }
+]
